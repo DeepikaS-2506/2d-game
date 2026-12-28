@@ -837,115 +837,418 @@
     ctx.restore();
   }
 
-  function drawRanger(ctx, ranger, time) {
+  // ==================== FRIENDLY WILDLIFE RANGER 2D SPRITE SHEET ====================
+
+  const RANGER_SPRITE_W = 140;
+  const RANGER_SPRITE_H = 168;
+  const RANGER_PIVOT_X = 70;
+  const RANGER_PIVOT_Y = 134; // exact boot ground line in sprite coordinates
+  const rangerSprites = {};
+
+  function drawRangerArt(ctx, pose = 'idle') {
+    const isWalkA = pose === 'walkA';
+    const isWalkB = pose === 'walkB';
+    const isWave = pose === 'wave';
+    const isRescue = pose === 'rescue';
+    const isBlink = pose === 'blink';
+
+    const leftLegX = isWalkA ? -9.5 : isWalkB ? -2.5 : -6.2;
+    const rightLegX = isWalkA ? 3 : isWalkB ? 10 : 6.2;
+    const leftLegY = isWalkA ? 8.5 : isWalkB ? 12 : 11;
+    const rightLegY = isWalkA ? 12 : isWalkB ? 8.5 : 11;
+    const scarfTilt = isWalkA ? -0.25 : isWalkB ? 0.25 : 0.05;
+    const bodyTilt = isRescue ? 0.1 : isWalkA ? 0.03 : isWalkB ? -0.03 : 0;
+
+    ctx.save();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // Subtle lean during rescue/walk
+    ctx.rotate(bodyTilt);
+
+    // 1. Back arm (visible behind backpack/vest when swinging forward)
+    if (!isWave) {
+      const backArmY = isWalkA ? -9 : isWalkB ? -3 : -6;
+      const backArmX = isWalkA ? 14 : isWalkB ? 11 : 12.5;
+      ctx.fillStyle = '#f2deb8';
+      ctx.beginPath();
+      ctx.ellipse(backArmX, backArmY, 5.2, 4.2, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 2. Coral-red First-Aid Rescue Backpack (bold contrast against green grass)
+    ctx.fillStyle = '#df5846';
+    roundRect(ctx, -23, -22, 14, 24, 5.5);
+    ctx.fill();
+    ctx.stroke();
+    // Backpack flap highlight
+    ctx.fillStyle = '#f17766';
+    roundRect(ctx, -22, -21, 12, 8, 4);
+    ctx.fill();
+    // Crisp white rescue cross
+    ctx.fillStyle = '#fffdf7';
+    ctx.fillRect(-17.8, -14.2, 3.6, 10);
+    ctx.fillRect(-21, -11, 10, 3.6);
+
+    // 3. Trousers / shorts cuffs & sturdy chocolate hiking boots
+    ctx.fillStyle = '#70583c';
+    roundRect(ctx, leftLegX - 4.2, 2, 8.4, 9, 3);
+    ctx.fill();
+    ctx.stroke();
+    roundRect(ctx, rightLegX - 4.2, 2, 8.4, 9, 3);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#5e3c24';
+    ctx.beginPath();
+    ctx.ellipse(leftLegX + 1.2, leftLegY, 6.2, 4.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(rightLegX + 1.2, rightLegY, 6.2, 4.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Boot soles / warm highlights
+    ctx.fillStyle = '#8b5e3c';
+    ctx.beginPath();
+    ctx.ellipse(leftLegX + 0.5, leftLegY - 1.2, 3.2, 1.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(rightLegX + 0.5, rightLegY - 1.2, 3.2, 1.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Ranger Uniform Torso (distinctive emerald-teal vest over warm cream shirt!)
+    ctx.fillStyle = '#2d936c';
+    roundRect(ctx, -13, -18, 26, 26, 9);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cream shirt front V & tiny brass buttons
+    ctx.fillStyle = '#faf0d6';
+    ctx.beginPath();
+    ctx.moveTo(-5.5, -17);
+    ctx.lineTo(5.5, -17);
+    ctx.lineTo(2, -1);
+    ctx.lineTo(-2, -1);
+    ctx.closePath();
+    ctx.fill();
+
+    // Vest highlight panel
+    ctx.fillStyle = '#40b384';
+    roundRect(ctx, -11.5, -15, 7, 13, 3);
+    ctx.fill();
+
+    // Cute front vest pocket with brass button
+    ctx.fillStyle = '#237a59';
+    roundRect(ctx, 4.5, -10.5, 6.5, 6, 1.8);
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.fillStyle = '#ffd15c';
+    ctx.beginPath();
+    ctx.arc(7.8, -8, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cross-body leather strap (holds field pouch/compass)
+    ctx.strokeStyle = '#6f482c';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(-9, -17);
+    ctx.lineTo(10, 0);
+    ctx.stroke();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.6;
+
+    // Waist belt & shiny golden buckle
+    ctx.fillStyle = '#6d472b';
+    roundRect(ctx, -13, -1, 26, 5.2, 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffcf4d';
+    roundRect(ctx, -3.5, -1.6, 7, 6.4, 1.8);
+    ctx.fill();
+    ctx.stroke();
+
+    // 5. Sunny Marigold Neckerchief / Scarf with fluttering tail
+    ctx.save();
+    ctx.translate(-9, -17);
+    ctx.rotate(scarfTilt - 0.35);
+    ctx.fillStyle = '#f5b027';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-10, 7);
+    ctx.lineTo(-5, 11);
+    ctx.lineTo(2, 3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#ffc845';
+    roundRect(ctx, -12, -21.5, 24, 6.5, 3.2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 6. Front waving / rescuing / swinging arm
+    if (isWave) {
+      // Friendly raised waving arm!
+      ctx.save();
+      ctx.translate(12, -13);
+      ctx.rotate(-0.95);
+      ctx.fillStyle = '#2d936c';
+      roundRect(ctx, -3, -18, 8.5, 18, 4.2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f9d5b2';
+      ctx.beginPath();
+      ctx.arc(1.2, -20.5, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    } else if (isRescue) {
+      // Gentle outstretched comforting hand
+      ctx.save();
+      ctx.translate(12, -10);
+      ctx.rotate(0.25);
+      ctx.fillStyle = '#2d936c';
+      roundRect(ctx, 0, -4, 14, 8, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f9d5b2';
+      ctx.beginPath();
+      ctx.arc(16, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      const handY = isWalkA ? -2.5 : isWalkB ? -9 : -5;
+      const handX = isWalkA ? 11.5 : isWalkB ? 13 : 12.5;
+      ctx.fillStyle = '#2d936c';
+      roundRect(ctx, 8, -14, 7.5, 11, 3.8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f9d5b2';
+      ctx.beginPath();
+      ctx.arc(handX, handY, 4.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 7. Expressive Head, Soft Hair & Friendly Face
+    ctx.fillStyle = '#f9d5b2';
+    ctx.beginPath();
+    ctx.arc(0, -32.5, 14.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cute ear peeking out on the left
+    ctx.fillStyle = '#f2c398';
+    ctx.beginPath();
+    ctx.arc(-14.2, -31.5, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Soft chestnut hair tufts peeking beneath the hat brim
+    ctx.fillStyle = '#6f482c';
+    ctx.beginPath();
+    ctx.arc(-10.5, -36.5, 5.2, 0, Math.PI * 2);
+    ctx.arc(-6, -39.5, 5, 0, Math.PI * 2);
+    ctx.arc(8.5, -39, 4.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rosy cheeks
+    drawCheeks(ctx, 2.5, -28.5, 7, 3.2);
+
+    // Eyes (blink / happy wave / cheerful sparkle)
+    if (isBlink) {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.2;
+      [-2, 7.5].forEach((ex) => {
+        ctx.beginPath();
+        ctx.moveTo(ex - 2.4, -32.5);
+        ctx.lineTo(ex + 2.4, -32.5);
+        ctx.stroke();
+      });
+    } else if (isWave || isRescue) {
+      drawEyes(ctx, 2.8, -32.8, 4.7, true, false, 2.4);
+    } else {
+      drawEyes(ctx, 2.8, -32.8, 4.7, false, false, 2.4);
+    }
+
+    // Friendly smile (big cheerful open smile when waving or rescuing!)
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2;
+    if (isWave || isRescue) {
+      ctx.fillStyle = '#e8685c';
+      ctx.beginPath();
+      ctx.arc(2.8, -28, 4.4, 0.08 * Math.PI, 0.92 * Math.PI);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(2.8, -28, 3.9, 0.14 * Math.PI, 0.86 * Math.PI);
+      ctx.stroke();
+    }
+
+    // 8. Iconic Wide-Brimmed Wildlife Ranger Hat
+    ctx.fillStyle = '#dfb26c';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -42.5, 22.5, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Crown of hat
+    ctx.fillStyle = '#c8944f';
+    ctx.beginPath();
+    ctx.moveTo(-12.5, -42.5);
+    ctx.quadraticCurveTo(-11.5, -59, 0, -57.5);
+    ctx.quadraticCurveTo(11.5, -59, 12.5, -42.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Sunlit crown highlight
+    ctx.fillStyle = 'rgba(255, 245, 210, 0.32)';
+    ctx.beginPath();
+    ctx.ellipse(-4, -52.5, 5, 3, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hatband
+    ctx.fillStyle = '#2d936c';
+    roundRect(ctx, -12, -47, 24, 5.5, 2.2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Golden wildlife leaf-star badge centered on front of hatband
+    ctx.fillStyle = '#ffcf4d';
+    ctx.beginPath();
+    ctx.arc(2.5, -44.2, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fff9df';
+    ctx.beginPath();
+    ctx.arc(1.5, -45.2, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function getRangerSprite(pose) {
+    if (!rangerSprites[pose]) {
+      const off = document.createElement('canvas');
+      off.width = RANGER_SPRITE_W;
+      off.height = RANGER_SPRITE_H;
+      const g = off.getContext('2d');
+      g.save();
+      g.translate(RANGER_PIVOT_X, RANGER_PIVOT_Y);
+      g.scale(1.8, 1.8);
+      drawRangerArt(g, pose);
+      g.restore();
+      rangerSprites[pose] = off;
+    }
+    return rangerSprites[pose];
+  }
+
+  function drawRangerPortrait(canvas, pose = 'wave') {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const size = canvas.width;
+    ctx.clearRect(0, 0, size, size);
+    ctx.save();
+    ctx.translate(size / 2, size * 0.78);
+    const scale = size / 82;
+    ctx.scale(scale, scale);
+    drawRangerArt(ctx, pose);
+    ctx.restore();
+  }
+
+  function drawRanger(ctx, ranger, state, time) {
     const walking = ranger.speed > 8;
-    const stride = walking ? Math.sin(ranger.walkPhase * 2) : 0;
-    const bob = walking ? Math.abs(Math.sin(ranger.walkPhase * 2)) * 4.5 : Math.sin(time * 2.8) * 1.4;
+    const isRescuing =
+      state.mode === 'playing' &&
+      state.animals.some(
+        (a) =>
+          a.status === 'injured' &&
+          a.rescueProgress > 0.04 &&
+          Math.hypot(a.x - ranger.x, a.y - ranger.y) < 86
+      );
+    const isWaving =
+      state.mode === 'title' ||
+      state.mode === 'won' ||
+      (ranger.waveTimer && ranger.waveTimer > 0);
+
+    let pose = 'idle';
+    if (walking) {
+      pose = Math.sin(ranger.walkPhase * 2) >= 0 ? 'walkA' : 'walkB';
+    } else if (isRescuing) {
+      pose = 'rescue';
+    } else if (isWaving) {
+      pose = 'wave';
+    } else if (Math.sin(time * 0.9) > 0.965) {
+      pose = 'blink';
+    }
+
+    const bob = walking
+      ? Math.abs(Math.sin(ranger.walkPhase * 2)) * 4.5
+      : Math.sin(time * 2.8) * 1.4;
     const facing = ranger.facingX < -0.1 ? -1 : 1;
+    const pulse = 0.5 + 0.5 * Math.sin(time * 4.2);
 
     ctx.save();
     ctx.translate(ranger.x, ranger.y);
 
-    ctx.fillStyle = 'rgba(46, 36, 22, 0.24)';
+    // Clear soft sunlit locator ring under the ranger's feet so the sprite always pops!
+    ctx.fillStyle = `rgba(255, 240, 150, ${0.24 + pulse * 0.14})`;
     ctx.beginPath();
-    ctx.ellipse(0, 14, 18, 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 13, 25 + pulse * 3, 12 + pulse * 1.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = `rgba(255, 250, 210, ${0.65 + pulse * 0.25})`;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(0, 13, 22, 10, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Grounded contact shadow beneath boots
+    ctx.fillStyle = 'rgba(38, 30, 18, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(0, 14, 17, 7.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // Crisp cached 2D sprite frame
+    const sprite = getRangerSprite(pose);
+    const drawScale = 1 / 1.72; // slightly crisp hero presence (~1.05x)
+    const drawW = RANGER_SPRITE_W * drawScale;
+    const drawH = RANGER_SPRITE_H * drawScale;
+    const drawPivotX = RANGER_PIVOT_X * drawScale;
+    const drawPivotY = RANGER_PIVOT_Y * drawScale;
+
+    ctx.save();
     ctx.translate(0, -bob);
     ctx.scale(facing, 1);
+    ctx.drawImage(sprite, -drawPivotX, -drawPivotY, drawW, drawH);
+    ctx.restore();
 
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 2.5;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-
-    ctx.fillStyle = '#cc5b47';
-    roundRect(ctx, -20, -18, 12, 20, 5);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#fff7e6';
-    ctx.fillRect(-15.5, -12, 3, 8);
-    ctx.fillRect(-18, -9.5, 8, 3);
-
-    ctx.fillStyle = '#6f482c';
-    ctx.beginPath();
-    ctx.ellipse(-6 + stride * 4.5, 11, 5.5, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(6 - stride * 4.5, 11, 5.5, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#5ca149';
-    roundRect(ctx, -12, -16, 24, 24, 9);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#f2dfb8';
-    ctx.beginPath();
-    ctx.moveTo(-4, -15);
-    ctx.lineTo(4, -15);
-    ctx.lineTo(1, -2);
-    ctx.lineTo(-1, -2);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#734b2e';
-    ctx.fillRect(-12, 0, 24, 4.5);
-    ctx.fillStyle = '#ffd15c';
-    roundRect(ctx, -3, -0.5, 6, 5.5, 1.5);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#f5cfa8';
-    ctx.beginPath();
-    ctx.arc(13, -6 + stride * 2.5, 4.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#f0a63b';
-    roundRect(ctx, -11, -20, 22, 6, 3);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#f9d5b2';
-    ctx.beginPath();
-    ctx.arc(0, -30, 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    drawCheeks(ctx, 2, -26.5, 6.5, 3);
-    drawEyes(ctx, 2.5, -30.5, 4.5, false, false, 2.2);
-    ctx.beginPath();
-    ctx.arc(2.5, -26, 3.6, 0.15 * Math.PI, 0.85 * Math.PI);
-    ctx.stroke();
-
-    ctx.fillStyle = '#d1a464';
-    ctx.beginPath();
-    ctx.ellipse(0, -39.5, 21, 6.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#bc8d4e';
-    ctx.beginPath();
-    ctx.moveTo(-12, -40);
-    ctx.quadraticCurveTo(-11, -55, 0, -54);
-    ctx.quadraticCurveTo(11, -55, 12, -40);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#4c8e3c';
-    roundRect(ctx, -11.5, -44, 23, 5, 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#ffd85d';
-    ctx.beginPath();
-    ctx.arc(2, -41.5, 3.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    // Gentle sparkle note above head when waving / whistling
+    if (ranger.waveTimer && ranger.waveTimer > 0) {
+      const floatY = -62 - (0.65 - ranger.waveTimer) * 18;
+      ctx.fillStyle = '#ffcf4d';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(18, floatY, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(22, floatY);
+      ctx.lineTo(22, floatY - 11);
+      ctx.lineTo(29, floatY - 8);
+      ctx.stroke();
+    }
 
     ctx.restore();
   }
@@ -2127,7 +2430,7 @@
 
     drawList.push({
       y: state.ranger.y + 8,
-      draw: () => drawRanger(ctx, state.ranger, time),
+      draw: () => drawRanger(ctx, state.ranger, state, time),
     });
 
     drawList.sort((a, b) => a.y - b.y);
@@ -2285,5 +2588,6 @@
   window.GameRenderer = {
     drawWorld,
     drawAnimalPortrait,
+    drawRangerPortrait,
   };
 })();

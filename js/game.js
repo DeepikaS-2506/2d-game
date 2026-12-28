@@ -2,7 +2,7 @@
 
 (function () {
   const { WORLD_W, WORLD_H, ANIMAL_INFO, LEVELS, distToPolyline } = window.GameLevels;
-  const { drawWorld, drawAnimalPortrait } = window.GameRenderer;
+  const { drawWorld, drawAnimalPortrait, drawRangerPortrait } = window.GameRenderer;
   const audio = window.RescueAudio;
 
   // DOM references
@@ -20,6 +20,7 @@
   const gameOnlyBtns = document.querySelectorAll('.game-only');
 
   const titleOverlay = document.getElementById('title-overlay');
+  const rangerEmblemCanvas = document.getElementById('ranger-emblem');
   const stagePickerEl = document.getElementById('stage-picker');
   const btnPlay = document.getElementById('btn-play');
 
@@ -68,6 +69,7 @@
       speed: 0,
       facingX: 1,
       walkPhase: 0,
+      waveTimer: 0,
     },
     moveTarget: null,
     animals: [],
@@ -137,6 +139,7 @@
       speed: 0,
       facingX: 1,
       walkPhase: 0,
+      waveTimer: 0,
     };
 
     state.animals = level.animals.map((a, i) => {
@@ -451,6 +454,7 @@
 
     btnWhistle.classList.add('active');
     setTimeout(() => btnWhistle.classList.remove('active'), 180);
+    state.ranger.waveTimer = 0.65;
 
     // Expanding golden ring from ranger
     state.waves.push({
@@ -609,9 +613,32 @@
       state.ranger.facingX = ix;
     }
 
+    if (state.ranger.waveTimer > 0) {
+      state.ranger.waveTimer = Math.max(0, state.ranger.waveTimer - dt);
+    }
+
     if (state.ranger.speed > 12) {
       state.ranger.walkPhase += dt * (inMud ? 4.2 : 6.2);
-      audio.playStep(getSurface(state.ranger.x, state.ranger.y));
+      const stepSurface = getSurface(state.ranger.x, state.ranger.y);
+      audio.playStep(stepSurface);
+
+      // Gentle soft footstep puffs behind the ranger's boots
+      if (!inMud && Math.random() < 0.16) {
+        state.particles.push({
+          x: state.ranger.x + (Math.random() - 0.5) * 12,
+          y: state.ranger.y + 13,
+          vx: -ix * (18 + Math.random() * 14),
+          vy: -12 - Math.random() * 10,
+          gravity: 10,
+          size: 3 + Math.random() * 2.5,
+          color: stepSurface === 'path' ? 'rgba(235, 218, 178, 0.72)' : 'rgba(222, 244, 194, 0.65)',
+          kind: 'dot',
+          rot: 0,
+          vrot: 0,
+          life: 0.45,
+          decay: 1.5,
+        });
+      }
 
       if (!state.hasMoved) {
         state.hasMoved = true;
@@ -657,6 +684,9 @@
       if (a.status === 'injured') {
         const d = Math.hypot(state.ranger.x - a.x, state.ranger.y - a.y);
         if (d < 78) {
+          if (state.ranger.speed < 12 && Math.abs(a.x - state.ranger.x) > 4) {
+            state.ranger.facingX = a.x - state.ranger.x;
+          }
           a.rescueProgress = Math.min(1, a.rescueProgress + dt / 0.92);
           rescueTickAccum += dt;
           if (rescueTickAccum > 0.2) {
@@ -1022,6 +1052,7 @@
 
   // ==================== BOOT ====================
   updateMuteIcon();
+  drawRangerPortrait(rangerEmblemCanvas, 'wave');
   resize();
   loadLevel(0, true);
   requestAnimationFrame(frame);
