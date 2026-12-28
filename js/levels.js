@@ -1,5 +1,5 @@
 // Handcrafted, kid-friendly habitat definitions for Wildlife Rescue.
-// Every obstacle is placed with wide, comfortable clearance so paths never snag.
+// Rich colourful forest scenery with guaranteed-clear navigable paths and bridges.
 
 (function () {
   const WORLD_W = 1360;
@@ -18,59 +18,129 @@
 
   const THEMES = {
     meadow: {
-      grassBase: '#78c968',
-      grassAlt: '#6db95e',
-      grassEdge: '#5da64f',
-      pathMain: '#ecd8aa',
-      pathEdge: '#d4bb85',
-      waterMain: '#5ec1e3',
-      waterLight: '#8cdcf5',
-      waterBank: '#cbb17b',
-      foliage1: '#4aa34b',
-      foliage2: '#5fba57',
-      foliage3: '#3c8740',
+      grassBase: '#6ec765',
+      grassAlt: '#5fb759',
+      grassBright: '#8ed96e',
+      grassEdge: '#48934b',
+      grassDeep: '#3a7a42',
+      pathMain: '#f1deb0',
+      pathMid: '#e6cd93',
+      pathEdge: '#c8ac72',
+      waterBank: '#cbb27c',
+      waterMoss: '#71ad56',
+      waterShallow: '#6ed5e3',
+      waterMain: '#47b8d8',
+      waterDeep: '#2e93be',
+      waterLight: '#c7f7ff',
+      foliage1: '#3fa24b',
+      foliage2: '#63c75a',
+      foliage3: '#2f7f43',
+      pine1: '#2e7d5d',
+      pine2: '#42a173',
+      pine3: '#1f5e48',
+      blossom1: '#f58fb0',
+      blossom2: '#ffb8cf',
+      blossom3: '#fff0f5',
+      golden1: '#e6a532',
+      golden2: '#ffd059',
+      golden3: '#ffeda0',
+      sunRay: 'rgba(255, 250, 200, 0.14)',
+      petalColor: '#ffc6d8',
       tintOverlay: null,
       fireflies: false,
       dotColor: '#62b850',
-      flowerColors: ['#fff4a3', '#ff9eb5', '#ffffff', '#9fd9ff'],
+      flowerSpecs: [
+        { kind: 'daisy', color: '#ffffff', center: '#ffc93c' },
+        { kind: 'tulip', color: '#ff7fa3', center: '#ffd166' },
+        { kind: 'bluebell', color: '#78bfff', center: '#e6f6ff' },
+        { kind: 'poppy', color: '#ff8a5c', center: '#4a3525' },
+        { kind: 'daisy', color: '#ffe570', center: '#e88b2e' },
+        { kind: 'lavender', color: '#b78ef5', center: '#ede2ff' },
+      ],
     },
     woods: {
-      grassBase: '#63b360',
-      grassAlt: '#57a356',
-      grassEdge: '#478b47',
-      pathMain: '#e0c79b',
-      pathEdge: '#c1a575',
-      waterMain: '#4eaec9',
-      waterLight: '#82d1e6',
-      waterBank: '#a79570',
-      foliage1: '#358047',
-      foliage2: '#469b54',
-      foliage3: '#2a6638',
-      tintOverlay: 'rgba(255, 244, 210, 0.06)',
-      fireflies: false,
+      grassBase: '#58b062',
+      grassAlt: '#4b9e56',
+      grassBright: '#78cb6d',
+      grassEdge: '#397d49',
+      grassDeep: '#2c633b',
+      pathMain: '#e5cf9f',
+      pathMid: '#d6ba84',
+      pathEdge: '#b39562',
+      waterBank: '#ab9972',
+      waterMoss: '#5b9e58',
+      waterShallow: '#68ced8',
+      waterMain: '#3da6c4',
+      waterDeep: '#257da3',
+      waterLight: '#bdf6ff',
+      foliage1: '#31894d',
+      foliage2: '#55b560',
+      foliage3: '#23663d',
+      pine1: '#236b59',
+      pine2: '#379276',
+      pine3: '#184e42',
+      blossom1: '#ea86c2',
+      blossom2: '#f8b4de',
+      blossom3: '#fff0fb',
+      golden1: '#d99832',
+      golden2: '#f7c54e',
+      golden3: '#ffe899',
+      sunRay: 'rgba(244, 255, 200, 0.12)',
+      petalColor: '#f7c2e2',
+      tintOverlay: 'rgba(255, 248, 214, 0.05)',
+      fireflies: true,
       dotColor: '#3e9453',
-      flowerColors: ['#fff1a8', '#d3a5ff', '#ffc2c2', '#e8ffe4'],
+      flowerSpecs: [
+        { kind: 'bluebell', color: '#78c9ff', center: '#dff5ff' },
+        { kind: 'lavender', color: '#c496ff', center: '#f3e7ff' },
+        { kind: 'tulip', color: '#ff96ad', center: '#ffe694' },
+        { kind: 'daisy', color: '#fff7d1', center: '#f2a93b' },
+        { kind: 'poppy', color: '#ff9966', center: '#4a3525' },
+        { kind: 'daisy', color: '#a8ffd9', center: '#ffe169' },
+      ],
     },
     sunset: {
-      grassBase: '#87be58',
-      grassAlt: '#79ae4d',
-      grassEdge: '#679440',
-      pathMain: '#efd29d',
-      pathEdge: '#d2ae74',
-      waterMain: '#5cb2d4',
-      waterLight: '#f6c88a',
-      waterBank: '#c8a56f',
-      foliage1: '#5f9a3e',
-      foliage2: '#d9983c',
-      foliage3: '#c46c37',
-      tintOverlay: 'rgba(255, 176, 82, 0.14)',
+      grassBase: '#7bb556',
+      grassAlt: '#6aa149',
+      grassBright: '#a2cf62',
+      grassEdge: '#54823b',
+      grassDeep: '#416630',
+      pathMain: '#f2d39c',
+      pathMid: '#e3be80',
+      pathEdge: '#bf985c',
+      waterBank: '#c9a46d',
+      waterMoss: '#739f49',
+      waterShallow: '#7ec9d4',
+      waterMain: '#4ca6c4',
+      waterDeep: '#33759e',
+      waterLight: '#ffe3ad',
+      foliage1: '#4d9242',
+      foliage2: '#75b84f',
+      foliage3: '#376d34',
+      pine1: '#356b4d',
+      pine2: '#4d8d62',
+      pine3: '#254f39',
+      blossom1: '#f0837d',
+      blossom2: '#ffb0a3',
+      blossom3: '#ffe8d8',
+      golden1: '#e0832f',
+      golden2: '#ffba42',
+      golden3: '#ffe88a',
+      sunRay: 'rgba(255, 208, 128, 0.16)',
+      petalColor: '#ffd1a8',
+      tintOverlay: 'rgba(255, 168, 76, 0.11)',
       fireflies: true,
       dotColor: '#ee9b42',
-      flowerColors: ['#ffe48a', '#ffb084', '#fff6dc', '#ff9fb8'],
+      flowerSpecs: [
+        { kind: 'poppy', color: '#ff7d5c', center: '#4a3525' },
+        { kind: 'daisy', color: '#ffe882', center: '#db7a24' },
+        { kind: 'tulip', color: '#ff96b0', center: '#fff0a8' },
+        { kind: 'daisy', color: '#fff4d6', center: '#f2a134' },
+        { kind: 'lavender', color: '#d09cff', center: '#fae8ff' },
+      ],
     },
   };
 
-  // Helper to generate subtle deterministic flowers and grass tufts without overlapping obstacles.
   function seededRandom(seed) {
     let s = seed % 2147483647;
     if (s <= 0) s += 2147483646;
@@ -102,83 +172,329 @@
   function buildDecorations(level, seed) {
     const rand = seededRandom(seed);
     const theme = THEMES[level.theme];
+
     const flowers = [];
     const tufts = [];
+    const ferns = [];
     const lilies = [];
+    const reeds = [];
+    const riverStones = [];
+    const pebbles = [];
+    const cloverPatches = [];
+    const hills = [];
+    const sunPools = [];
+    const fairyRings = [];
+    const fish = [];
+    const grassSpecks = [];
 
-    const isInWater = (x, y, pad = 20) =>
-      level.water.some((w) => {
+    const nearBridge = (x, y, pad = 28) =>
+      level.bridges.some(
+        (b) => Math.abs(x - b.x) < b.w / 2 + pad && Math.abs(y - b.y) < b.h / 2 + pad
+      );
+
+    const waterSignedDist = (x, y) => {
+      let best = Infinity;
+      level.water.forEach((w) => {
         if (w.kind === 'ellipse') {
-          const rx = w.rx + pad;
-          const ry = w.ry + pad;
-          const dx = x - w.x;
-          const dy = y - w.y;
-          return (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) < 1;
+          const nx = (x - w.x) / w.rx;
+          const ny = (y - w.y) / w.ry;
+          const d = (Math.hypot(nx, ny) - 1) * Math.min(w.rx, w.ry);
+          if (d < best) best = d;
+        } else if (w.kind === 'stream') {
+          const d = distToPolyline(x, y, w.points) - w.halfWidth;
+          if (d < best) best = d;
         }
-        if (w.kind === 'stream') {
-          return distToPolyline(x, y, w.points) < w.halfWidth + pad;
-        }
-        return false;
       });
+      return best;
+    };
+
+    const isInWater = (x, y, pad = 20) => waterSignedDist(x, y) < pad;
 
     const isOnPath = (x, y, pad = 16) =>
       level.paths.some((p) => distToPolyline(x, y, p.points) < p.width / 2 + pad);
 
     const isBlocked = (x, y, pad = 16) => {
-      if (Math.hypot(x - level.sanctuary.x, y - level.sanctuary.y) < 115) return true;
+      if (Math.hypot(x - level.sanctuary.x, y - level.sanctuary.y) < 110) return true;
+      if (level.animals.some((a) => Math.hypot(x - a.x, y - a.y) < 42)) return true;
       return level.obstacles.some((o) => Math.hypot(x - o.x, y - o.y) < o.r + pad);
     };
 
-    for (let i = 0; i < 65; i++) {
-      const x = 60 + rand() * (WORLD_W - 120);
-      const y = 60 + rand() * (WORLD_H - 120);
-      if (isInWater(x, y, 24) || isOnPath(x, y, 18) || isBlocked(x, y, 14)) continue;
-      flowers.push({
-        x,
-        y,
-        r: 4.5 + rand() * 3.5,
-        color: theme.flowerColors[Math.floor(rand() * theme.flowerColors.length)],
-        phase: rand() * Math.PI * 2,
-        petals: rand() > 0.45 ? 5 : 4,
+    // Soft contoured meadow hills & sunlit terraces
+    for (let i = 0; i < 12; i++) {
+      hills.push({
+        x: 90 + rand() * (WORLD_W - 180),
+        y: 80 + rand() * (WORLD_H - 160),
+        rx: 120 + rand() * 140,
+        ry: 65 + rand() * 90,
+        rot: (rand() - 0.5) * 0.7,
+        bright: i % 2 === 0,
       });
     }
 
-    for (let i = 0; i < 55; i++) {
-      const x = 50 + rand() * (WORLD_W - 100);
-      const y = 50 + rand() * (WORLD_H - 100);
-      if (isInWater(x, y, 18) || isOnPath(x, y, 10) || isBlocked(x, y, 12)) continue;
+    // Soft golden sunlight clearings dappled across the ground
+    for (let i = 0; i < 7; i++) {
+      sunPools.push({
+        x: 160 + rand() * (WORLD_W - 320),
+        y: 130 + rand() * (WORLD_H - 260),
+        rx: 95 + rand() * 85,
+        ry: 55 + rand() * 50,
+        rot: -0.25 + rand() * 0.3,
+      });
+    }
+
+    // Subtle painterly grass brush flecks baked onto the terrain canvas
+    for (let i = 0; i < 480; i++) {
+      const x = 18 + rand() * (WORLD_W - 36);
+      const y = 18 + rand() * (WORLD_H - 36);
+      if (isInWater(x, y, 8) || isOnPath(x, y, 4)) continue;
+      grassSpecks.push({
+        x,
+        y,
+        h: 5 + rand() * 7,
+        lean: (rand() - 0.5) * 5,
+        light: rand() > 0.45,
+      });
+    }
+
+    // Clover patches near lush meadow corners
+    for (let i = 0; i < 24; i++) {
+      const x = 70 + rand() * (WORLD_W - 140);
+      const y = 70 + rand() * (WORLD_H - 140);
+      if (isInWater(x, y, 22) || isOnPath(x, y, 14) || isBlocked(x, y, 6)) continue;
+      cloverPatches.push({ x, y, r: 16 + rand() * 14, count: 4 + Math.floor(rand() * 4), seed: rand() * 10 });
+    }
+
+    // Pebbles & stepping accents bordering dirt paths
+    level.paths.forEach((p) => {
+      for (let i = 0; i < p.points.length - 1; i++) {
+        const ax = p.points[i][0];
+        const ay = p.points[i][1];
+        const bx = p.points[i + 1][0];
+        const by = p.points[i + 1][1];
+        const segLen = Math.hypot(bx - ax, by - ay);
+        const steps = Math.max(3, Math.floor(segLen / 46));
+        const nx = -(by - ay) / (segLen || 1);
+        const ny = (bx - ax) / (segLen || 1);
+
+        for (let s = 0; s < steps; s++) {
+          const t = (s + rand() * 0.7) / steps;
+          const side = rand() > 0.5 ? 1 : -1;
+          const off = (p.width / 2 - 6) + (rand() - 0.35) * 14;
+          const px = ax + (bx - ax) * t + nx * side * off;
+          const py = ay + (by - ay) * t + ny * side * off;
+          if (isInWater(px, py, 10) || nearBridge(px, py, 16)) continue;
+          pebbles.push({
+            x: px,
+            y: py,
+            rx: 4 + rand() * 5.5,
+            ry: 3 + rand() * 3.5,
+            rot: rand() * Math.PI,
+            shade: rand(),
+          });
+        }
+      }
+    });
+
+    // Colourful flower clusters (multi-species!)
+    for (let i = 0; i < 38; i++) {
+      const cx = 65 + rand() * (WORLD_W - 130);
+      const cy = 65 + rand() * (WORLD_H - 130);
+      if (isInWater(cx, cy, 24) || isOnPath(cx, cy, 18) || isBlocked(cx, cy, 16)) continue;
+      const spec = theme.flowerSpecs[Math.floor(rand() * theme.flowerSpecs.length)];
+      const clusterSize = 2 + Math.floor(rand() * 3);
+      for (let k = 0; k < clusterSize; k++) {
+        const fx = cx + (rand() - 0.5) * 30;
+        const fy = cy + (rand() - 0.5) * 22;
+        if (isInWater(fx, fy, 16) || isOnPath(fx, fy, 10) || isBlocked(fx, fy, 6)) continue;
+        flowers.push({
+          x: fx,
+          y: fy,
+          r: 5.2 + rand() * 3.4,
+          kind: spec.kind,
+          color: spec.color,
+          center: spec.center,
+          phase: rand() * Math.PI * 2,
+          scale: 0.85 + rand() * 0.35,
+        });
+      }
+    }
+
+    // Lush swaying grass tufts
+    for (let i = 0; i < 72; i++) {
+      const x = 48 + rand() * (WORLD_W - 96);
+      const y = 48 + rand() * (WORLD_H - 96);
+      if (isInWater(x, y, 16) || isOnPath(x, y, 8) || isBlocked(x, y, 8)) continue;
       tufts.push({
         x,
         y,
-        size: 7 + rand() * 5,
+        size: 8 + rand() * 6,
         phase: rand() * Math.PI * 2,
       });
     }
 
-    // Add a few cozy lily pads on water bodies away from bridges
+    // Woodland fern fans near trees and damp river edges
+    level.obstacles.forEach((o) => {
+      if (o.kind !== 'tree') return;
+      const count = 2 + (rand() > 0.45 ? 1 : 0);
+      for (let k = 0; k < count; k++) {
+        const ang = rand() * Math.PI * 2;
+        const dist = o.r * 0.9 + 12 + rand() * 14;
+        const fx = o.x + Math.cos(ang) * dist;
+        const fy = o.y + Math.sin(ang) * dist * 0.72 + 12;
+        if (fx < 30 || fx > WORLD_W - 30 || fy < 30 || fy > WORLD_H - 30) continue;
+        if (isInWater(fx, fy, 14) || isOnPath(fx, fy, 8)) continue;
+        ferns.push({
+          x: fx,
+          y: fy,
+          size: 13 + rand() * 8,
+          phase: rand() * Math.PI * 2,
+          flip: rand() > 0.5 ? 1 : -1,
+        });
+      }
+    });
+
+    // Little fairy mushroom rings tucked in quiet grass clearings
+    for (let i = 0; i < 2; i++) {
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const rx = 140 + rand() * (WORLD_W - 280);
+        const ry = 130 + rand() * (WORLD_H - 260);
+        if (isInWater(rx, ry, 45) || isOnPath(rx, ry, 34) || isBlocked(rx, ry, 34)) continue;
+        fairyRings.push({ x: rx, y: ry, r: 22 + rand() * 8, count: 5 + Math.floor(rand() * 2) });
+        break;
+      }
+    }
+
+    // Water shoreline cattail reeds, smooth river stones, lilies, and swimming koi fish!
+    const fishPalette = ['#ff8547', '#ffd159', '#ff6e78', '#fff4e0'];
     level.water.forEach((w) => {
       if (w.kind === 'ellipse') {
-        for (let i = 0; i < 4; i++) {
-          const ang = (i / 4) * Math.PI * 2 + 0.4;
-          const lx = w.x + Math.cos(ang) * w.rx * 0.55;
-          const ly = w.y + Math.sin(ang) * w.ry * 0.55;
-          lilies.push({ x: lx, y: ly, r: 10 + rand() * 4, rot: rand() * Math.PI * 2, blossom: i % 2 === 0 });
+        for (let i = 0; i < 5; i++) {
+          const ang = (i / 5) * Math.PI * 2 + 0.45;
+          const lx = w.x + Math.cos(ang) * w.rx * 0.58;
+          const ly = w.y + Math.sin(ang) * w.ry * 0.58;
+          if (!nearBridge(lx, ly, 16)) {
+            lilies.push({
+              x: lx,
+              y: ly,
+              r: 10 + rand() * 4.5,
+              rot: rand() * Math.PI * 2,
+              blossom: i % 2 === 0,
+              blossomColor: i % 4 === 0 ? '#ffc4da' : '#fff2b2',
+            });
+          }
+        }
+        // Reeds around top & bottom curves
+        [0.95, 1.35, 1.85, 2.2, 4.1, 4.5, 5.0, 5.35].forEach((ang) => {
+          const rx = w.x + Math.cos(ang) * (w.rx + 4);
+          const ry = w.y + Math.sin(ang) * (w.ry + 4);
+          if (!nearBridge(rx, ry, 18)) {
+            reeds.push({ x: rx, y: ry, stalks: 3 + Math.floor(rand() * 2), phase: rand() * Math.PI * 2, cattail: rand() > 0.35 });
+          }
+        });
+        // Smooth edge stones
+        [0.75, 2.45, 3.85, 5.55].forEach((ang) => {
+          const sx = w.x + Math.cos(ang) * (w.rx - 4);
+          const sy = w.y + Math.sin(ang) * (w.ry - 4);
+          if (!nearBridge(sx, sy, 20)) {
+            riverStones.push({ x: sx, y: sy, r: 9 + rand() * 5, phase: rand() * Math.PI * 2 });
+          }
+        });
+        // Swimming koi fish circling gently in the pond
+        for (let i = 0; i < 3; i++) {
+          fish.push({
+            kind: 'ellipse',
+            cx: w.x,
+            cy: w.y,
+            rx: w.rx * (0.36 + i * 0.14),
+            ry: w.ry * (0.36 + i * 0.14),
+            angle: i * 2.1,
+            speed: (0.32 + rand() * 0.2) * (i % 2 === 0 ? 1 : -1),
+            color: fishPalette[i % fishPalette.length],
+            size: 7.5 + rand() * 2.5,
+          });
         }
       } else if (w.kind === 'stream') {
         for (let i = 0; i < w.points.length - 1; i++) {
-          const mx = (w.points[i][0] + w.points[i + 1][0]) / 2 + (rand() - 0.5) * 35;
-          const my = (w.points[i][1] + w.points[i + 1][1]) / 2 + (rand() - 0.5) * 35;
-          const nearBridge = level.bridges.some(
-            (b) => Math.abs(mx - b.x) < b.w / 2 + 30 && Math.abs(my - b.y) < b.h / 2 + 30
-          );
-          if (!nearBridge) {
-            lilies.push({ x: mx, y: my, r: 10 + rand() * 4, rot: rand() * Math.PI * 2, blossom: i % 2 === 0 });
+          const ax = w.points[i][0];
+          const ay = w.points[i][1];
+          const bx = w.points[i + 1][0];
+          const by = w.points[i + 1][1];
+          const segLen = Math.hypot(bx - ax, by - ay);
+          const nx = -(by - ay) / (segLen || 1);
+          const ny = (bx - ax) / (segLen || 1);
+
+          // Lily pads along stream segments
+          const lCount = Math.max(1, Math.floor(segLen / 160));
+          for (let k = 0; k < lCount; k++) {
+            const t = (k + 0.35 + rand() * 0.3) / lCount;
+            const side = (rand() - 0.5) * w.halfWidth * 0.72;
+            const lx = ax + (bx - ax) * t + nx * side;
+            const ly = ay + (by - ay) * t + ny * side;
+            if (lx > 40 && lx < WORLD_W - 40 && ly > 40 && ly < WORLD_H - 40 && !nearBridge(lx, ly, 26)) {
+              lilies.push({
+                x: lx,
+                y: ly,
+                r: 10 + rand() * 4,
+                rot: rand() * Math.PI * 2,
+                blossom: rand() > 0.4,
+                blossomColor: rand() > 0.5 ? '#ffc4da' : '#fff0b3',
+              });
+            }
+          }
+
+          // Reeds and smooth shoreline pebbles on both river banks
+          const rCount = Math.max(2, Math.floor(segLen / 105));
+          for (let k = 0; k < rCount; k++) {
+            const t = (k + 0.2 + rand() * 0.6) / rCount;
+            const side = k % 2 === 0 ? 1 : -1;
+            const rx = ax + (bx - ax) * t + nx * side * (w.halfWidth + 5);
+            const ry = ay + (by - ay) * t + ny * side * (w.halfWidth + 5);
+            if (rx < 28 || rx > WORLD_W - 28 || ry < 28 || ry > WORLD_H - 28) continue;
+            if (nearBridge(rx, ry, 28) || isOnPath(rx, ry, 14)) continue;
+            if (rand() > 0.38) {
+              reeds.push({ x: rx, y: ry, stalks: 3 + Math.floor(rand() * 2), phase: rand() * Math.PI * 2, cattail: rand() > 0.3 });
+            } else {
+              riverStones.push({ x: rx - nx * side * 8, y: ry - ny * side * 8, r: 9 + rand() * 5, phase: rand() * Math.PI * 2 });
+            }
+          }
+
+          // Swimming koi fish gliding along each stream stretch
+          const fCount = segLen > 240 ? 2 : 1;
+          for (let k = 0; k < fCount; k++) {
+            fish.push({
+              kind: 'segment',
+              ax,
+              ay,
+              bx,
+              by,
+              lane: (rand() - 0.5) * w.halfWidth * 0.78,
+              nx,
+              ny,
+              t: rand(),
+              speed: (0.09 + rand() * 0.06) * (k % 2 === 0 ? 1 : -1),
+              color: fishPalette[Math.floor(rand() * fishPalette.length)],
+              size: 7 + rand() * 2.5,
+            });
           }
         }
       }
     });
 
-    return { flowers, tufts, lilies };
+    return {
+      hills,
+      sunPools,
+      grassSpecks,
+      cloverPatches,
+      pebbles,
+      flowers,
+      tufts,
+      ferns,
+      fairyRings,
+      lilies,
+      reeds,
+      riverStones,
+      fish,
+    };
   }
 
   const RAW_LEVELS = [
@@ -215,27 +531,33 @@
         { x: 720, y: 625 },
         { x: 1135, y: 505 },
       ],
+      props: [
+        { kind: 'signpost', x: 428, y: 360 },
+        { kind: 'birdhouse', x: 288, y: 315 },
+        { kind: 'lantern', x: 132, y: 465 },
+        { kind: 'signpost', x: 928, y: 382 },
+      ],
       obstacles: [
-        // Cozy meadow border & framing trees
-        { kind: 'tree', x: 95, y: 120, r: 34, variant: 0 },
-        { kind: 'tree', x: 240, y: 95, r: 32, variant: 1 },
-        { kind: 'tree', x: 370, y: 115, r: 28, variant: 0 },
-        { kind: 'tree', x: 750, y: 105, r: 34, variant: 1 },
-        { kind: 'tree', x: 910, y: 90, r: 32, variant: 0 },
-        { kind: 'tree', x: 1120, y: 105, r: 36, variant: 1 },
-        { kind: 'tree', x: 1275, y: 170, r: 36, variant: 0 },
-        { kind: 'tree', x: 1280, y: 405, r: 34, variant: 1 },
-        { kind: 'tree', x: 1245, y: 675, r: 36, variant: 0 },
-        { kind: 'tree', x: 1125, y: 745, r: 32, variant: 1 },
-        { kind: 'tree', x: 830, y: 745, r: 32, variant: 0 },
-        { kind: 'tree', x: 390, y: 720, r: 36, variant: 1 },
-        { kind: 'tree', x: 155, y: 700, r: 34, variant: 0 },
-        { kind: 'tree', x: 90, y: 570, r: 30, variant: 1 },
+        // Colourful mixed forest border: oak, blossom, golden birch & pine
+        { kind: 'tree', x: 95, y: 120, r: 34, variant: 0, treeStyle: 'oak' },
+        { kind: 'tree', x: 240, y: 95, r: 32, variant: 1, treeStyle: 'blossom' },
+        { kind: 'tree', x: 370, y: 115, r: 28, variant: 0, treeStyle: 'golden' },
+        { kind: 'tree', x: 750, y: 105, r: 34, variant: 1, treeStyle: 'pine' },
+        { kind: 'tree', x: 910, y: 90, r: 32, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1120, y: 105, r: 36, variant: 1, treeStyle: 'oak' },
+        { kind: 'tree', x: 1275, y: 170, r: 36, variant: 0, treeStyle: 'golden' },
+        { kind: 'tree', x: 1280, y: 405, r: 34, variant: 1, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1245, y: 675, r: 36, variant: 0, treeStyle: 'pine' },
+        { kind: 'tree', x: 1125, y: 745, r: 32, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 830, y: 745, r: 32, variant: 0, treeStyle: 'oak' },
+        { kind: 'tree', x: 390, y: 720, r: 36, variant: 1, treeStyle: 'blossom' },
+        { kind: 'tree', x: 155, y: 700, r: 34, variant: 0, treeStyle: 'pine' },
+        { kind: 'tree', x: 90, y: 570, r: 30, variant: 1, treeStyle: 'golden' },
         // Mid-ground friendly landmarks
-        { kind: 'bush', x: 365, y: 270, r: 24 },
-        { kind: 'bush', x: 640, y: 270, r: 22 },
+        { kind: 'bush', x: 365, y: 270, r: 24, berryColor: '#ff6f8a' },
+        { kind: 'bush', x: 640, y: 270, r: 22, berryColor: '#ffb838' },
         { kind: 'rock', x: 880, y: 505, r: 24 },
-        { kind: 'bush', x: 1055, y: 430, r: 25 },
+        { kind: 'bush', x: 1055, y: 430, r: 25, berryColor: '#c48aff' },
         { kind: 'rock', x: 290, y: 555, r: 22 },
         { kind: 'log', x: 625, y: 515, r: 24 },
       ],
@@ -281,27 +603,33 @@
         { x: 905, y: 675 },
         { x: 495, y: 695 },
       ],
+      props: [
+        { kind: 'lantern', x: 268, y: 585 },
+        { kind: 'signpost', x: 422, y: 512 },
+        { kind: 'birdhouse', x: 848, y: 295 },
+        { kind: 'lantern', x: 955, y: 545 },
+      ],
       obstacles: [
-        { kind: 'tree', x: 110, y: 120, r: 36, variant: 1 },
-        { kind: 'tree', x: 240, y: 95, r: 34, variant: 0 },
-        { kind: 'tree', x: 495, y: 95, r: 30, variant: 1 },
-        { kind: 'tree', x: 790, y: 105, r: 34, variant: 0 },
-        { kind: 'tree', x: 1015, y: 90, r: 34, variant: 1 },
-        { kind: 'tree', x: 1260, y: 120, r: 36, variant: 0 },
-        { kind: 'tree', x: 1280, y: 340, r: 35, variant: 1 },
-        { kind: 'tree', x: 1270, y: 550, r: 34, variant: 0 },
-        { kind: 'tree', x: 1220, y: 745, r: 34, variant: 1 },
-        { kind: 'tree', x: 960, y: 750, r: 32, variant: 0 },
-        { kind: 'tree', x: 420, y: 750, r: 34, variant: 1 },
-        { kind: 'tree', x: 95, y: 340, r: 34, variant: 0 },
-        { kind: 'tree', x: 95, y: 495, r: 32, variant: 1 },
+        { kind: 'tree', x: 110, y: 120, r: 36, variant: 1, treeStyle: 'pine' },
+        { kind: 'tree', x: 240, y: 95, r: 34, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 495, y: 95, r: 30, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 790, y: 105, r: 34, variant: 0, treeStyle: 'pine' },
+        { kind: 'tree', x: 1015, y: 90, r: 34, variant: 1, treeStyle: 'oak' },
+        { kind: 'tree', x: 1260, y: 120, r: 36, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1280, y: 340, r: 35, variant: 1, treeStyle: 'pine' },
+        { kind: 'tree', x: 1270, y: 550, r: 34, variant: 0, treeStyle: 'golden' },
+        { kind: 'tree', x: 1220, y: 745, r: 34, variant: 1, treeStyle: 'oak' },
+        { kind: 'tree', x: 960, y: 750, r: 32, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 420, y: 750, r: 34, variant: 1, treeStyle: 'pine' },
+        { kind: 'tree', x: 95, y: 340, r: 34, variant: 0, treeStyle: 'golden' },
+        { kind: 'tree', x: 95, y: 495, r: 32, variant: 1, treeStyle: 'oak' },
         // Inner forest groves
-        { kind: 'bush', x: 215, y: 295, r: 25 },
+        { kind: 'bush', x: 215, y: 295, r: 25, berryColor: '#c48aff' },
         { kind: 'rock', x: 225, y: 440, r: 24 },
-        { kind: 'tree', x: 500, y: 320, r: 26, variant: 0 },
+        { kind: 'tree', x: 500, y: 320, r: 26, variant: 0, treeStyle: 'oak' },
         { kind: 'mushroom', x: 450, y: 485, r: 18 },
-        { kind: 'tree', x: 785, y: 360, r: 28, variant: 1 },
-        { kind: 'bush', x: 1060, y: 315, r: 25 },
+        { kind: 'tree', x: 785, y: 360, r: 28, variant: 1, treeStyle: 'blossom' },
+        { kind: 'bush', x: 1060, y: 315, r: 25, berryColor: '#ff7096' },
         { kind: 'rock', x: 790, y: 650, r: 24 },
         { kind: 'log', x: 1025, y: 545, r: 23 },
       ],
@@ -350,23 +678,29 @@
         { x: 680, y: 545 },
         { x: 1200, y: 555 },
       ],
+      props: [
+        { kind: 'lantern', x: 604, y: 186 },
+        { kind: 'lantern', x: 756, y: 186 },
+        { kind: 'signpost', x: 445, y: 298 },
+        { kind: 'birdhouse', x: 912, y: 530 },
+      ],
       obstacles: [
-        { kind: 'tree', x: 100, y: 125, r: 36, variant: 1 },
-        { kind: 'tree', x: 340, y: 105, r: 32, variant: 0 },
-        { kind: 'tree', x: 1030, y: 105, r: 32, variant: 1 },
-        { kind: 'tree', x: 1260, y: 130, r: 36, variant: 0 },
-        { kind: 'tree', x: 110, y: 720, r: 36, variant: 0 },
-        { kind: 'tree', x: 430, y: 745, r: 32, variant: 1 },
-        { kind: 'tree', x: 925, y: 745, r: 32, variant: 0 },
-        { kind: 'tree', x: 1255, y: 725, r: 36, variant: 1 },
+        { kind: 'tree', x: 100, y: 125, r: 36, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 340, y: 105, r: 32, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1030, y: 105, r: 32, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 1260, y: 130, r: 36, variant: 0, treeStyle: 'oak' },
+        { kind: 'tree', x: 110, y: 720, r: 36, variant: 0, treeStyle: 'pine' },
+        { kind: 'tree', x: 430, y: 745, r: 32, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 925, y: 745, r: 32, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1255, y: 725, r: 36, variant: 1, treeStyle: 'pine' },
         // Scenic rocks, bushes & logs
-        { kind: 'bush', x: 525, y: 310, r: 23 },
+        { kind: 'bush', x: 525, y: 310, r: 23, berryColor: '#ff7b54' },
         { kind: 'rock', x: 680, y: 325, r: 21 },
-        { kind: 'bush', x: 815, y: 135, r: 22 },
-        { kind: 'bush', x: 545, y: 135, r: 22 },
+        { kind: 'bush', x: 815, y: 135, r: 22, berryColor: '#ffd15c' },
+        { kind: 'bush', x: 545, y: 135, r: 22, berryColor: '#ff6f8a' },
         { kind: 'rock', x: 245, y: 535, r: 22 },
         { kind: 'log', x: 1100, y: 530, r: 23 },
-        { kind: 'bush', x: 825, y: 550, r: 22 },
+        { kind: 'bush', x: 825, y: 550, r: 22, berryColor: '#ffd15c' },
         { kind: 'mushroom', x: 545, y: 695, r: 17 },
       ],
     },
