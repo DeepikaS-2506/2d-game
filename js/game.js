@@ -6,19 +6,26 @@
   const audio = window.RescueAudio;
 
   // DOM references
+  const playAreaEl = document.getElementById('play-area');
   const canvas = document.getElementById('game-canvas');
   const ctx = canvas.getContext('2d');
   const hud = document.getElementById('hud');
   const animalSlotsEl = document.getElementById('animal-slots');
   const stageNameEl = document.getElementById('stage-name');
+  const stageLabelEl = document.getElementById('stage-label');
   const stageDotEl = document.querySelector('.stage-dot');
   const berryCountEl = document.getElementById('berry-count');
   const toastEl = document.getElementById('toast');
-  const hintChipEl = document.getElementById('hint-chip');
+  const touchDpadEl = document.getElementById('touch-dpad');
+  const gameOnlyBtns = document.querySelectorAll('.game-only');
 
   const titleOverlay = document.getElementById('title-overlay');
   const stagePickerEl = document.getElementById('stage-picker');
   const btnPlay = document.getElementById('btn-play');
+
+  const helpOverlay = document.getElementById('help-overlay');
+  const btnHelp = document.getElementById('btn-help');
+  const btnHelpClose = document.getElementById('btn-help-close');
 
   const winOverlay = document.getElementById('win-overlay');
   const winStarsEl = document.getElementById('win-stars');
@@ -39,12 +46,12 @@
 
   // Game state
   let currentLevelIdx = 0;
-  let viewW = window.innerWidth;
-  let viewH = window.innerHeight;
+  let viewW = 960;
+  let viewH = 580;
   let lastFrameAt = 0;
   let toastTimeout = null;
   let rescueTickAccum = 0;
-  let hintDismissed = false;
+  let helpOpen = false;
 
   const keys = new Set();
   const touchDirs = new Set();
@@ -105,6 +112,13 @@
       : [];
   }
 
+  function setPlayingChrome(active) {
+    hud.classList.toggle('hidden', !active);
+    btnWhistle.classList.toggle('hidden', !active);
+    touchDpadEl.classList.toggle('hidden', !active);
+    gameOnlyBtns.forEach((el) => el.classList.toggle('hidden', !active));
+  }
+
   function loadLevel(idx, keepTitle = false) {
     currentLevelIdx = ((idx % LEVELS.length) + LEVELS.length) % LEVELS.length;
     const level = LEVELS[currentLevelIdx];
@@ -160,12 +174,15 @@
 
     if (!keepTitle) {
       state.mode = 'playing';
+      helpOpen = false;
+      helpOverlay.classList.add('hidden');
       titleOverlay.classList.add('hidden');
       winOverlay.classList.add('hidden');
-      hud.classList.remove('hidden');
-      hintChipEl.classList.remove('faded');
-      hintDismissed = false;
+      setPlayingChrome(true);
+      resize();
       showToast(`Rescue all ${state.animals.length} friends!`);
+    } else {
+      setPlayingChrome(false);
     }
   }
 
@@ -212,6 +229,7 @@
     const level = state.level;
     const theme = window.GameLevels.THEMES[level.theme];
     stageNameEl.textContent = level.name;
+    if (stageLabelEl) stageLabelEl.textContent = level.name;
     stageDotEl.style.background = theme.dotColor;
 
     // Berry counter
@@ -249,8 +267,9 @@
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    viewW = window.innerWidth;
-    viewH = window.innerHeight;
+    const rect = playAreaEl.getBoundingClientRect();
+    viewW = Math.max(240, Math.round(rect.width));
+    viewH = Math.max(200, Math.round(rect.height));
     canvas.width = Math.round(viewW * dpr);
     canvas.height = Math.round(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -426,7 +445,7 @@
   }
 
   function triggerWhistle() {
-    if (state.mode !== 'playing') return;
+    if (state.mode !== 'playing' || helpOpen) return;
     audio.unlock();
     audio.playWhistle();
 
@@ -536,7 +555,7 @@
       if (p.life <= 0) state.particles.splice(i, 1);
     }
 
-    if (state.mode !== 'playing') {
+    if (state.mode !== 'playing' || helpOpen) {
       computeCamera(false);
       return;
     }
@@ -596,10 +615,6 @@
 
       if (!state.hasMoved) {
         state.hasMoved = true;
-        if (!hintDismissed) {
-          hintDismissed = true;
-          setTimeout(() => hintChipEl.classList.add('faded'), 1800);
-        }
       }
 
       if (inMud && Math.random() < 0.25) {
@@ -857,9 +872,22 @@
     audio.unlock();
     keys.add(e.code);
 
+    if (e.code === 'KeyH') {
+      if (e.repeat) return;
+      toggleHelp(!helpOpen);
+      return;
+    }
+
+    if (e.code === 'Escape' && helpOpen) {
+      toggleHelp(false);
+      return;
+    }
+
     if (e.code === 'Space' || e.code === 'Enter') {
       if (e.repeat) return;
-      if (state.mode === 'title') {
+      if (helpOpen) {
+        toggleHelp(false);
+      } else if (state.mode === 'title') {
         loadLevel(currentLevelIdx, false);
       } else if (state.mode === 'won' && e.code === 'Enter') {
         loadLevel((currentLevelIdx + 1) % LEVELS.length, false);
@@ -940,14 +968,40 @@
     loadLevel(currentLevelIdx, false);
   });
 
+  function toggleHelp(open) {
+    helpOpen = open;
+    helpOverlay.classList.toggle('hidden', !open);
+    if (open) {
+      keys.clear();
+      touchDirs.clear();
+      state.moveTarget = null;
+      isPointerDragging = false;
+    }
+  }
+
+  btnHelp.addEventListener('click', () => {
+    audio.unlock();
+    audio.playUiClick();
+    toggleHelp(!helpOpen);
+  });
+
+  btnHelpClose.addEventListener('click', () => {
+    audio.unlock();
+    audio.playUiClick();
+    toggleHelp(false);
+  });
+
   btnHome.addEventListener('click', () => {
     audio.unlock();
     audio.playUiClick();
     state.mode = 'title';
-    hud.classList.add('hidden');
+    helpOpen = false;
+    helpOverlay.classList.add('hidden');
+    setPlayingChrome(false);
     winOverlay.classList.add('hidden');
     titleOverlay.classList.remove('hidden');
     renderStagePicker();
+    resize();
     computeCamera(true);
   });
 
