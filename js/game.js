@@ -16,7 +16,6 @@
   const stageDotEl = document.querySelector('.stage-dot');
   const berryCountEl = document.getElementById('berry-count');
   const toastEl = document.getElementById('toast');
-  const touchDpadEl = document.getElementById('touch-dpad');
   const gameOnlyBtns = document.querySelectorAll('.game-only');
 
   const titleOverlay = document.getElementById('title-overlay');
@@ -54,9 +53,15 @@
   let rescueTickAccum = 0;
   let helpOpen = false;
 
+  const ARROW_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
   const keys = new Set();
-  const touchDirs = new Set();
-  let isPointerDragging = false;
+
+  function stopRangerMovement() {
+    keys.clear();
+    state.ranger.vx = 0;
+    state.ranger.vy = 0;
+    state.ranger.speed = 0;
+  }
 
   const state = {
     mode: 'title', // 'title' | 'playing' | 'won'
@@ -66,12 +71,13 @@
       x: 315,
       y: 410,
       r: 18,
+      vx: 0,
+      vy: 0,
       speed: 0,
       facingX: 1,
       walkPhase: 0,
       waveTimer: 0,
     },
-    moveTarget: null,
     animals: [],
     berries: [],
     particles: [],
@@ -117,7 +123,6 @@
   function setPlayingChrome(active) {
     hud.classList.toggle('hidden', !active);
     btnWhistle.classList.toggle('hidden', !active);
-    touchDpadEl.classList.toggle('hidden', !active);
     gameOnlyBtns.forEach((el) => el.classList.toggle('hidden', !active));
   }
 
@@ -126,16 +131,18 @@
     const level = LEVELS[currentLevelIdx];
     state.level = level;
     state.time = 0;
-    state.moveTarget = null;
     state.particles = [];
     state.waves = [];
     state.hasMoved = false;
     rescueTickAccum = 0;
+    keys.clear();
 
     state.ranger = {
       x: level.spawn.x,
       y: level.spawn.y,
       r: 18,
+      vx: 0,
+      vy: 0,
       speed: 0,
       facingX: 1,
       walkPhase: 0,
@@ -560,56 +567,84 @@
     }
 
     if (state.mode !== 'playing' || helpOpen) {
+      state.ranger.vx = 0;
+      state.ranger.vy = 0;
+      state.ranger.speed = 0;
       computeCamera(false);
       return;
     }
 
-    // 1. Ranger movement input (keyboard / touch D-pad / tap-to-walk)
-    let ix = 0;
-    let iy = 0;
-    if (keys.has('ArrowLeft') || keys.has('KeyA') || touchDirs.has('left')) ix -= 1;
-    if (keys.has('ArrowRight') || keys.has('KeyD') || touchDirs.has('right')) ix += 1;
-    if (keys.has('ArrowUp') || keys.has('KeyW') || touchDirs.has('up')) iy -= 1;
-    if (keys.has('ArrowDown') || keys.has('KeyS') || touchDirs.has('down')) iy += 1;
+    // 1. Smooth arrow-key-only movement (Up, Down, Left, Right)
+    let ix = (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0);
+    let iy = (keys.has('ArrowDown') ? 1 : 0) - (keys.has('ArrowUp') ? 1 : 0);
+    const hasInput = ix !== 0 || iy !== 0;
 
-    if (ix !== 0 || iy !== 0) {
-      state.moveTarget = null;
+    if (hasInput) {
       const len = Math.hypot(ix, iy);
       ix /= len;
       iy /= len;
-    } else if (state.moveTarget) {
-      const dx = state.moveTarget.x - state.ranger.x;
-      const dy = state.moveTarget.y - state.ranger.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 10) {
-        ix = dx / dist;
-        iy = dy / dist;
-      } else {
-        state.moveTarget = null;
-      }
     }
 
     const inMud = isInMud(state.ranger.x, state.ranger.y);
-    const moveSpeed = inMud ? 168 : 235;
+    const maxSpeed = inMud ? 168 : 238;
+    const targetVx = ix * maxSpeed;
+    const targetVy = iy * maxSpeed;
+
+    // Frame-rate-independent smooth acceleration & gentle stop
+    const accelRate = hasInput ? 16 : 19;
+    const blend = 1 - Math.exp(-accelRate * dt);
+    state.ranger.vx += (targetVx - state.ranger.vx) * blend;
+    state.ranger.vy += (targetVy - state.ranger.vy) * blend;
+
+    if (!hasInput && Math.hypot(state.ranger.vx, state.ranger.vy) < 2) {
+      state.ranger.vx = 0;
+      state.ranger.vy = 0;
+    }
+
     const prevX = state.ranger.x;
     const prevY = state.ranger.y;
 
-    // Axis-separated movement so water edges & bridges slide effortlessly
-    const nextX = state.ranger.x + ix * moveSpeed * dt;
-    if (!isInWater(nextX, state.ranger.y, state.ranger.r)) {
-      state.ranger.x = nextX;
-    }
-    const nextY = state.ranger.y + iy * moveSpeed * dt;
-    if (!isInWater(state.ranger.x, nextY, state.ranger.r)) {
-      state.ranger.y = nextY;
-    }
+    // Sub-stepped axis-separated movement so water edges, bridges & obstacles slide smoothly without errors
+    const moveX = state.ranger.vx * dt;
+    const moveY = state.ranger.vy * dt;
+    const steps = Math.max(1, Math.ceil(Math.hypot(moveX, moveY) / 6));
+    const stepX = moveX / steps;
+    const stepY = moveY / steps;
 
-    resolveObstacles(state.ranger);
+    for (let s = 0; s < steps; s++) {
+      const safeX = state.ranger.x;
+      const safeY = state.ranger.y;
+
+      const tryX = state.ranger.x + stepX;
+      if (!isInWater(tryX, state.ranger.y, state.ranger.r)) {
+        state.ranger.x = tryX;
+      } else {
+        state.ranger.vx = 0;
+      }
+
+      const tryY = state.ranger.y + stepY;
+      if (!isInWater(state.ranger.x, tryY, state.ranger.r)) {
+        state.ranger.y = tryY;
+      } else {
+        state.ranger.vy = 0;
+      }
+
+      resolveObstacles(state.ranger);
+
+      // Never allow an obstacle push-out to nudge the ranger into water
+      if (isInWater(state.ranger.x, state.ranger.y, state.ranger.r)) {
+        state.ranger.x = safeX;
+        state.ranger.y = safeY;
+        state.ranger.vx = 0;
+        state.ranger.vy = 0;
+        break;
+      }
+    }
 
     const movedDist = Math.hypot(state.ranger.x - prevX, state.ranger.y - prevY);
-    state.ranger.speed = dt > 0 ? movedDist / dt : 0;
+    state.ranger.speed = dt > 0 && Number.isFinite(movedDist) ? movedDist / dt : 0;
 
-    if (Math.abs(ix) > 0.08) {
+    if (ix !== 0) {
       state.ranger.facingX = ix;
     }
 
@@ -819,7 +854,7 @@
 
   function triggerWin() {
     state.mode = 'won';
-    state.moveTarget = null;
+    stopRangerMovement();
     audio.playWin();
     spawnConfetti(58);
 
@@ -891,16 +926,26 @@
     requestAnimationFrame(frame);
   }
 
-  // ==================== INPUT EVENTS ====================
+  // ==================== INPUT EVENTS (ARROW KEYS ONLY FOR MOVEMENT) ====================
 
   window.addEventListener('resize', resize);
+  window.addEventListener('blur', stopRangerMovement);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopRangerMovement();
+  });
 
   window.addEventListener('keydown', (e) => {
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+    if (ARROW_KEYS.has(e.key) || e.code === 'Space') {
       e.preventDefault();
     }
     audio.unlock();
-    keys.add(e.code);
+
+    if (ARROW_KEYS.has(e.key)) {
+      if (state.mode === 'playing' && !helpOpen) {
+        keys.add(e.key);
+      }
+      return;
+    }
 
     if (e.code === 'KeyH') {
       if (e.repeat) return;
@@ -928,56 +973,9 @@
   });
 
   window.addEventListener('keyup', (e) => {
-    keys.delete(e.code);
-  });
-
-  function setMoveTargetFromEvent(e) {
-    const rect = canvas.getBoundingClientRect();
-    const worldPt = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
-    state.moveTarget = {
-      x: Math.max(40, Math.min(WORLD_W - 40, worldPt.x)),
-      y: Math.max(40, Math.min(WORLD_H - 40, worldPt.y)),
-    };
-  }
-
-  canvas.addEventListener('pointerdown', (e) => {
-    if (state.mode !== 'playing') return;
-    audio.unlock();
-    isPointerDragging = true;
-    setMoveTargetFromEvent(e);
-  });
-
-  canvas.addEventListener('pointermove', (e) => {
-    if (!isPointerDragging || state.mode !== 'playing') return;
-    setMoveTargetFromEvent(e);
-  });
-
-  window.addEventListener('pointerup', () => {
-    isPointerDragging = false;
-  });
-
-  window.addEventListener('pointercancel', () => {
-    isPointerDragging = false;
-  });
-
-  // Touch D-pad bindings
-  document.querySelectorAll('.dpad-btn').forEach((btn) => {
-    const dir = btn.dataset.dir;
-    const start = (e) => {
-      e.preventDefault();
-      audio.unlock();
-      touchDirs.add(dir);
-      btn.classList.add('pressed');
-    };
-    const end = (e) => {
-      e.preventDefault();
-      touchDirs.delete(dir);
-      btn.classList.remove('pressed');
-    };
-    btn.addEventListener('pointerdown', start);
-    btn.addEventListener('pointerup', end);
-    btn.addEventListener('pointercancel', end);
-    btn.addEventListener('pointerleave', end);
+    if (ARROW_KEYS.has(e.key)) {
+      keys.delete(e.key);
+    }
   });
 
   // Buttons
@@ -1002,10 +1000,7 @@
     helpOpen = open;
     helpOverlay.classList.toggle('hidden', !open);
     if (open) {
-      keys.clear();
-      touchDirs.clear();
-      state.moveTarget = null;
-      isPointerDragging = false;
+      stopRangerMovement();
     }
   }
 
@@ -1025,6 +1020,7 @@
     audio.unlock();
     audio.playUiClick();
     state.mode = 'title';
+    stopRangerMovement();
     helpOpen = false;
     helpOverlay.classList.add('hidden');
     setPlayingChrome(false);

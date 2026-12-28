@@ -2297,20 +2297,7 @@
 
     dec.flowers.forEach((f) => drawFlower(ctx, f, time));
 
-    // 5. Tap-to-walk marker
-    if (state.moveTarget) {
-      const pulse = 0.5 + 0.5 * Math.sin(time * 8);
-      ctx.save();
-      ctx.translate(state.moveTarget.x, state.moveTarget.y);
-      ctx.strokeStyle = 'rgba(255, 247, 230, 0.82)';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 14 + pulse * 6, (14 + pulse * 6) * 0.6, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // 6. Whistle waves
+    // 5. Whistle waves
     state.waves.forEach((w) => {
       ctx.save();
       ctx.strokeStyle = w.color;

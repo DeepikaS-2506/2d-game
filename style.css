@@ -268,7 +268,7 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  cursor: pointer;
+  cursor: default;
 }
 
 /* ==================== TOAST MESSAGE ==================== */
@@ -370,48 +370,6 @@ body {
 .whistle-btn.active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--amber-dark);
-}
-
-/* ==================== MOBILE TOUCH D-PAD ==================== */
-.touch-dpad {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  display: none;
-  grid-template-columns: repeat(3, 48px);
-  grid-template-rows: repeat(3, 48px);
-  gap: 4px;
-  z-index: 3;
-}
-
-.dpad-btn {
-  background: rgba(255, 253, 247, 0.88);
-  border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  font-size: 18px;
-  color: var(--ink);
-  box-shadow: 0 3px 0 var(--shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.dpad-btn:active,
-.dpad-btn.pressed {
-  background: #ffecb3;
-  transform: translateY(2px);
-}
-
-.dpad-up { grid-column: 2; grid-row: 1; }
-.dpad-left { grid-column: 1; grid-row: 2; }
-.dpad-down { grid-column: 2; grid-row: 3; }
-.dpad-right { grid-column: 3; grid-row: 2; }
-
-@media (hover: none) and (pointer: coarse) {
-  .touch-dpad {
-    display: grid;
-  }
 }
 
 /* ==================== OVERLAYS (NO HEAVY BLUR — CLEAR FOREST!) ==================== */
