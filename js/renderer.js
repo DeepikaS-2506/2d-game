@@ -401,17 +401,64 @@
 
       ctx.fillStyle = '#faf5ee';
       ctx.beginPath();
-      ctx.ellipse(0, -6, 12.5, 11, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -6, 12.8, 11.2, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      drawCheeks(ctx, 0, -2.5, 7.5, 3.2);
-      drawEyes(ctx, 0, -6.5, 5, happy, injured, 2.3);
+      // Cute cream belly patch
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(0, 8.5, 6.8, 5.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawCheeks(ctx, 0, -2.5, 7.8, 3.3);
+      drawEyes(ctx, 0, -6.5, 5, happy, injured, 2.4);
+
+      // Sweet bunny whiskers
+      ctx.strokeStyle = 'rgba(74, 53, 37, 0.55)';
+      ctx.lineWidth = 1.4;
+      [-1, 1].forEach((s) => {
+        ctx.beginPath();
+        ctx.moveTo(s * 6.5, -2.8);
+        ctx.lineTo(s * 11.8, -4.0);
+        ctx.moveTo(s * 6.5, -1.2);
+        ctx.lineTo(s * 11.4, -0.4);
+        ctx.stroke();
+      });
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.4;
+
+      // Pink heart nose & gentle smile
       ctx.fillStyle = '#ef9da6';
       ctx.beginPath();
-      ctx.ellipse(0, -2.5, 2.6, 1.9, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -2.8, 2.8, 2, 0, 0, Math.PI * 2);
       ctx.fill();
-      if (injured) drawBandage(ctx, 7, 7, 0.4, 0.9);
+      if (!injured) {
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.arc(-1.8, -0.6, 1.8, 0.1, Math.PI * 0.9);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(1.8, -0.6, 1.8, 0.1, Math.PI * 0.9);
+        ctx.stroke();
+        ctx.lineWidth = 2.4;
+      }
+      if (injured) {
+        drawBandage(ctx, 7, 7, 0.4, 1.0);
+        // Tiny worried teardrop glint
+        ctx.fillStyle = '#92dcff';
+        ctx.beginPath();
+        ctx.arc(-6.2, -3.2, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Cute little healed leaf bow on ear
+        ctx.fillStyle = '#6ad15d';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(8.5, -13, 3.6, 2.1, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
     } else if (type === 'fox') {
       ctx.save();
       ctx.translate(-12, 8);
@@ -509,32 +556,47 @@
 
       ctx.fillStyle = '#479ed4';
       ctx.beginPath();
-      ctx.ellipse(-2, -12, 4, 2.8, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(-2.5, -12.5, 4.4, 3, -0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#6ec8f5';
+      ctx.beginPath();
+      ctx.ellipse(2, -13, 3.4, 2.4, 0.25, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       ctx.save();
       ctx.translate(-4, 1);
-      ctx.rotate(injured ? 0.55 : wingFlap);
+      ctx.rotate(injured ? 0.58 : wingFlap);
       ctx.fillStyle = '#3c96cc';
       ctx.beginPath();
-      ctx.ellipse(-2, 2, 7.5, 5, 0.3, 0, Math.PI * 2);
+      ctx.ellipse(-2, 2, 7.8, 5.2, 0.3, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = '#73ccf7';
+      ctx.beginPath();
+      ctx.ellipse(-3, 0.8, 4.2, 2.2, 0.3, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
 
       ctx.fillStyle = '#ffc544';
       ctx.beginPath();
       ctx.moveTo(9.5, -2.5);
-      ctx.lineTo(17.5, 0.5);
-      ctx.lineTo(9.5, 3.5);
+      ctx.lineTo(18, 0.5);
+      ctx.lineTo(9.5, 3.8);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      drawCheeks(ctx, 2, 1.5, 4.5, 2.6);
-      drawEyes(ctx, 2.5, -3.5, 4.6, happy, injured, 2.2);
-      if (injured) drawBandage(ctx, -6, 3, -0.2, 0.85);
+      drawCheeks(ctx, 2, 1.8, 4.8, 2.8);
+      drawEyes(ctx, 2.5, -3.5, 4.6, happy, injured, 2.3);
+      if (injured) {
+        drawBandage(ctx, -6, 3.2, -0.2, 0.96);
+        ctx.fillStyle = '#92dcff';
+        ctx.beginPath();
+        ctx.arc(-2.6, 0.2, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
     } else if (type === 'deer') {
       ctx.fillStyle = '#f5e8d2';
       ctx.beginPath();
@@ -544,19 +606,25 @@
 
       ctx.fillStyle = '#a8703f';
       [-7, 6].forEach((lx) => {
-        roundRect(ctx, lx - 2.6, 10, 5.2, 9, 2.5);
+        roundRect(ctx, lx - 2.6, 10, 5.2, 9.5, 2.5);
         ctx.fill();
         ctx.stroke();
+        // Cute tiny hooves
+        ctx.fillStyle = '#5c3c24';
+        roundRect(ctx, lx - 2.6, 16.5, 5.2, 3.2, 1.2);
+        ctx.fill();
+        ctx.fillStyle = '#a8703f';
       });
 
       ctx.fillStyle = '#c88d55';
       ctx.beginPath();
-      ctx.ellipse(0, 7, 13.5, 9.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 7, 13.8, 9.8, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#fff2d8';
-      [[-5, 5, 2.4], [2, 3.5, 2], [6, 7.5, 2.2], [-1, 8.5, 1.8]].forEach(([sx, sy, sr]) => {
+      // Soft iconic fawn spots
+      ctx.fillStyle = '#fff5df';
+      [[-5.5, 4.8, 2.7], [1.8, 3.2, 2.3], [6.2, 7.2, 2.4], [-1.2, 8.6, 2.0]].forEach(([sx, sy, sr]) => {
         ctx.beginPath();
         ctx.arc(sx, sy, sr, 0, Math.PI * 2);
         ctx.fill();
@@ -565,44 +633,65 @@
       [-1, 1].forEach((s) => {
         ctx.fillStyle = '#c88d55';
         ctx.beginPath();
-        ctx.ellipse(s * 11, -12, 6, 3.4, s * -0.5, 0, Math.PI * 2);
+        ctx.ellipse(s * 11.4, -12, 6.4, 3.6, s * -0.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = '#f5d2be';
+        ctx.fillStyle = '#f6cfc0';
         ctx.beginPath();
-        ctx.ellipse(s * 11, -12, 3.2, 1.8, s * -0.5, 0, Math.PI * 2);
+        ctx.ellipse(s * 11.4, -12, 3.4, 1.9, s * -0.5, 0, Math.PI * 2);
         ctx.fill();
       });
 
+      // Cute branching fawn antlers
       ctx.strokeStyle = '#7c5333';
       ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.moveTo(-4, -15);
-      ctx.lineTo(-5.5, -21);
+      ctx.lineTo(-6, -22);
+      ctx.moveTo(-5.2, -18.5);
+      ctx.lineTo(-8.4, -20.5);
       ctx.moveTo(4, -15);
-      ctx.lineTo(5.5, -21);
+      ctx.lineTo(6, -22);
+      ctx.moveTo(5.2, -18.5);
+      ctx.lineTo(8.4, -20.5);
       ctx.stroke();
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.4;
 
-      ctx.fillStyle = '#d39860';
+      ctx.fillStyle = '#d69c63';
       ctx.beginPath();
-      ctx.ellipse(0, -6.5, 11.5, 10.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -6.5, 11.8, 10.8, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#f8e6cc';
+      ctx.fillStyle = '#faf0da';
       ctx.beginPath();
-      ctx.ellipse(0, -1, 6.2, 4.4, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -1, 6.4, 4.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      drawCheeks(ctx, 0, -2.5, 7, 2.8);
-      drawEyes(ctx, 0, -7.5, 5, happy, injured, 2.3);
+      drawCheeks(ctx, 0, -2.5, 7.2, 2.9);
+      drawEyes(ctx, 0, -7.5, 5, happy, injured, 2.4);
       ctx.fillStyle = INK;
       ctx.beginPath();
-      ctx.ellipse(0, -2.4, 2.4, 1.8, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -2.4, 2.6, 1.9, 0, 0, Math.PI * 2);
       ctx.fill();
-      if (injured) drawBandage(ctx, 6, 12, 0.15, 0.85);
+      if (injured) {
+        drawBandage(ctx, 6, 12.2, 0.15, 0.96);
+        ctx.fillStyle = '#92dcff';
+        ctx.beginPath();
+        ctx.arc(-6, -4.2, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Gentle healed daisy tuck beside ear
+        ctx.fillStyle = '#fff9df';
+        ctx.beginPath();
+        ctx.arc(7.5, -13.5, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffc845';
+        ctx.beginPath();
+        ctx.arc(7.5, -13.5, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
     } else if (type === 'owl') {
       ctx.fillStyle = '#efb349';
       [-5, 5].forEach((fx) => {
@@ -2378,6 +2467,7 @@
           }
 
           ctx.translate(0, -hop);
+          ctx.scale(1.12, 1.12);
           if (a.facingX < -0.1) ctx.scale(-1, 1);
           drawAnimalArt(ctx, a.type, {
             happy: a.status !== 'injured',
@@ -2387,7 +2477,24 @@
           ctx.restore();
 
           if (a.status === 'injured') {
-            drawHelpBubble(ctx, a.x, a.y, time + a.phase, a.pingTimer);
+            drawHelpBubble(ctx, a.x, a.y - 4, time + a.phase, a.pingTimer);
+
+            // Clear species badge so young kids easily recognize each injured animal
+            ctx.save();
+            ctx.translate(a.x, a.y + 30);
+            ctx.font = '800 11.5px "Trebuchet MS", sans-serif';
+            const tagW = Math.max(52, ctx.measureText(a.label).width + 18);
+            ctx.fillStyle = 'rgba(255, 253, 247, 0.94)';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2;
+            roundRect(ctx, -tagW / 2, -10, tagW, 20, 10);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = INK;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(a.label, 0, 0.5);
+            ctx.restore();
 
             if (a.rescueProgress > 0.01) {
               ctx.save();
@@ -2395,14 +2502,14 @@
               ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
               ctx.lineWidth = 7;
               ctx.beginPath();
-              ctx.arc(0, 0, 32, 0, Math.PI * 2);
+              ctx.arc(0, 0, 35, 0, Math.PI * 2);
               ctx.stroke();
 
               ctx.strokeStyle = '#62c856';
               ctx.lineWidth = 5;
               ctx.lineCap = 'round';
               ctx.beginPath();
-              ctx.arc(0, 0, 32, -Math.PI / 2, -Math.PI / 2 + a.rescueProgress * Math.PI * 2);
+              ctx.arc(0, 0, 35, -Math.PI / 2, -Math.PI / 2 + a.rescueProgress * Math.PI * 2);
               ctx.stroke();
               ctx.restore();
             }

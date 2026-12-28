@@ -6,10 +6,10 @@
   const WORLD_H = 820;
 
   const ANIMAL_INFO = {
-    bunny: { label: 'Bunny', name: 'Pip', color: '#f3ede4' },
+    bunny: { label: 'Rabbit', name: 'Pip', color: '#f3ede4' },
     fox: { label: 'Fox', name: 'Rusty', color: '#e67d39' },
-    bluebird: { label: 'Bluebird', name: 'Sky', color: '#58b7e8' },
-    deer: { label: 'Fawn', name: 'Clover', color: '#c88d55' },
+    bluebird: { label: 'Bird', name: 'Sky', color: '#58b7e8' },
+    deer: { label: 'Deer', name: 'Clover', color: '#c88d55' },
     owl: { label: 'Owl', name: 'Hoot', color: '#9c7353' },
     turtle: { label: 'Turtle', name: 'Shelly', color: '#5b9e56' },
     duckling: { label: 'Duckling', name: 'Sunny', color: '#ffd84d' },
@@ -295,17 +295,17 @@
       }
     });
 
-    // Colourful flower clusters (multi-species!)
-    for (let i = 0; i < 38; i++) {
-      const cx = 65 + rand() * (WORLD_W - 130);
-      const cy = 65 + rand() * (WORLD_H - 130);
-      if (isInWater(cx, cy, 24) || isOnPath(cx, cy, 18) || isBlocked(cx, cy, 16)) continue;
+    // Colourful flower clusters (multi-species, strictly clear of walking paths!)
+    for (let i = 0; i < 52; i++) {
+      const cx = 60 + rand() * (WORLD_W - 120);
+      const cy = 60 + rand() * (WORLD_H - 120);
+      if (isInWater(cx, cy, 26) || isOnPath(cx, cy, 24) || isBlocked(cx, cy, 18)) continue;
       const spec = theme.flowerSpecs[Math.floor(rand() * theme.flowerSpecs.length)];
       const clusterSize = 2 + Math.floor(rand() * 3);
       for (let k = 0; k < clusterSize; k++) {
-        const fx = cx + (rand() - 0.5) * 30;
-        const fy = cy + (rand() - 0.5) * 22;
-        if (isInWater(fx, fy, 16) || isOnPath(fx, fy, 10) || isBlocked(fx, fy, 6)) continue;
+        const fx = cx + (rand() - 0.5) * 32;
+        const fy = cy + (rand() - 0.5) * 24;
+        if (isInWater(fx, fy, 18) || isOnPath(fx, fy, 16) || isBlocked(fx, fy, 8)) continue;
         flowers.push({
           x: fx,
           y: fy,
@@ -510,56 +510,71 @@
         { width: 80, points: [[540, 410], [600, 595], [840, 625], [980, 625]] },
       ],
       water: [
-        { kind: 'ellipse', x: 740, y: 410, rx: 104, ry: 82 },
+        {
+          kind: 'stream',
+          halfWidth: 48,
+          points: [[760, -20], [740, 210], [740, 410], [795, 625], [830, 840]],
+        },
       ],
       bridges: [
-        { x: 740, y: 410, w: 238, h: 78, horizontal: true },
+        { x: 740, y: 410, w: 162, h: 82, horizontal: true },
+        { x: 795, y: 625, w: 166, h: 80, horizontal: true },
       ],
       mud: [
-        { x: 470, y: 560, rx: 52, ry: 34 },
-        { x: 960, y: 215, rx: 46, ry: 30 },
+        { x: 470, y: 560, rx: 46, ry: 30 },
+        { x: 960, y: 215, rx: 42, ry: 28 },
       ],
       animals: [
         { type: 'bunny', x: 515, y: 195 },
-        { type: 'fox', x: 1125, y: 260 },
+        { type: 'deer', x: 1125, y: 260 },
         { type: 'bluebird', x: 985, y: 630 },
       ],
       berries: [
         { x: 455, y: 315 },
-        { x: 645, y: 190 },
-        { x: 895, y: 365 },
-        { x: 720, y: 625 },
+        { x: 635, y: 195 },
+        { x: 915, y: 355 },
+        { x: 645, y: 610 },
         { x: 1135, y: 505 },
       ],
       props: [
-        { kind: 'signpost', x: 428, y: 360 },
-        { kind: 'birdhouse', x: 288, y: 315 },
-        { kind: 'lantern', x: 132, y: 465 },
-        { kind: 'signpost', x: 928, y: 382 },
+        { kind: 'signpost', x: 452, y: 478 },
+        { kind: 'birdhouse', x: 280, y: 295 },
+        { kind: 'lantern', x: 128, y: 482 },
+        { kind: 'signpost', x: 915, y: 425 },
       ],
       obstacles: [
-        // Colourful mixed forest border: oak, blossom, golden birch & pine
+        // Colourful mixed forest framing (oak, blossom, golden birch & pine — all well clear of paths & river!)
         { kind: 'tree', x: 95, y: 120, r: 34, variant: 0, treeStyle: 'oak' },
         { kind: 'tree', x: 240, y: 95, r: 32, variant: 1, treeStyle: 'blossom' },
-        { kind: 'tree', x: 370, y: 115, r: 28, variant: 0, treeStyle: 'golden' },
-        { kind: 'tree', x: 750, y: 105, r: 34, variant: 1, treeStyle: 'pine' },
-        { kind: 'tree', x: 910, y: 90, r: 32, variant: 0, treeStyle: 'blossom' },
-        { kind: 'tree', x: 1120, y: 105, r: 36, variant: 1, treeStyle: 'oak' },
-        { kind: 'tree', x: 1275, y: 170, r: 36, variant: 0, treeStyle: 'golden' },
-        { kind: 'tree', x: 1280, y: 405, r: 34, variant: 1, treeStyle: 'blossom' },
-        { kind: 'tree', x: 1245, y: 675, r: 36, variant: 0, treeStyle: 'pine' },
-        { kind: 'tree', x: 1125, y: 745, r: 32, variant: 1, treeStyle: 'golden' },
-        { kind: 'tree', x: 830, y: 745, r: 32, variant: 0, treeStyle: 'oak' },
-        { kind: 'tree', x: 390, y: 720, r: 36, variant: 1, treeStyle: 'blossom' },
-        { kind: 'tree', x: 155, y: 700, r: 34, variant: 0, treeStyle: 'pine' },
-        { kind: 'tree', x: 90, y: 570, r: 30, variant: 1, treeStyle: 'golden' },
-        // Mid-ground friendly landmarks
-        { kind: 'bush', x: 365, y: 270, r: 24, berryColor: '#ff6f8a' },
-        { kind: 'bush', x: 640, y: 270, r: 22, berryColor: '#ffb838' },
-        { kind: 'rock', x: 880, y: 505, r: 24 },
-        { kind: 'bush', x: 1055, y: 430, r: 25, berryColor: '#c48aff' },
-        { kind: 'rock', x: 290, y: 555, r: 22 },
-        { kind: 'log', x: 625, y: 515, r: 24 },
+        { kind: 'tree', x: 380, y: 100, r: 30, variant: 0, treeStyle: 'golden' },
+        { kind: 'tree', x: 625, y: 88, r: 30, variant: 1, treeStyle: 'pine' },
+        { kind: 'tree', x: 895, y: 92, r: 32, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1110, y: 100, r: 34, variant: 1, treeStyle: 'oak' },
+        { kind: 'tree', x: 1275, y: 165, r: 34, variant: 0, treeStyle: 'golden' },
+        { kind: 'tree', x: 1280, y: 385, r: 34, variant: 1, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1245, y: 665, r: 34, variant: 0, treeStyle: 'pine' },
+        { kind: 'tree', x: 1110, y: 748, r: 32, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 960, y: 748, r: 30, variant: 0, treeStyle: 'oak' },
+        { kind: 'tree', x: 540, y: 745, r: 32, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 365, y: 725, r: 34, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 150, y: 695, r: 34, variant: 1, treeStyle: 'pine' },
+        { kind: 'tree', x: 88, y: 560, r: 30, variant: 0, treeStyle: 'golden' },
+        { kind: 'tree', x: 105, y: 265, r: 30, variant: 1, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1265, y: 530, r: 32, variant: 0, treeStyle: 'oak' },
+        // Colourful berry bushes, mossy rocks & cozy logs tucked safely away from paths & river
+        { kind: 'bush', x: 230, y: 225, r: 22, berryColor: '#69baff' },
+        { kind: 'bush', x: 350, y: 245, r: 22, berryColor: '#ff6f8a' },
+        { kind: 'bush', x: 635, y: 285, r: 20, berryColor: '#ffb838' },
+        { kind: 'bush', x: 1065, y: 455, r: 24, berryColor: '#c48aff' },
+        { kind: 'bush', x: 1175, y: 395, r: 22, berryColor: '#ff7b54' },
+        { kind: 'bush', x: 255, y: 630, r: 22, berryColor: '#ff7096' },
+        { kind: 'bush', x: 675, y: 735, r: 20, berryColor: '#ffb838' },
+        { kind: 'rock', x: 195, y: 550, r: 20 },
+        { kind: 'rock', x: 330, y: 565, r: 21 },
+        { kind: 'rock', x: 878, y: 500, r: 20 },
+        { kind: 'rock', x: 1035, y: 155, r: 21 },
+        { kind: 'rock', x: 1165, y: 605, r: 21 },
+        { kind: 'log', x: 460, y: 660, r: 22 },
       ],
     },
     {
@@ -586,11 +601,11 @@
         { x: 690, y: 560, w: 162, h: 82, horizontal: true },
       ],
       mud: [
-        { x: 485, y: 405, rx: 46, ry: 30 },
-        { x: 1055, y: 460, rx: 50, ry: 32 },
+        { x: 485, y: 405, rx: 44, ry: 28 },
+        { x: 1055, y: 460, rx: 46, ry: 30 },
       ],
       animals: [
-        { type: 'deer', x: 360, y: 205 },
+        { type: 'fox', x: 360, y: 205 },
         { type: 'owl', x: 1135, y: 195 },
         { type: 'turtle', x: 910, y: 435 },
         { type: 'bunny', x: 1120, y: 635 },
@@ -604,34 +619,37 @@
         { x: 495, y: 695 },
       ],
       props: [
-        { kind: 'lantern', x: 268, y: 585 },
-        { kind: 'signpost', x: 422, y: 512 },
-        { kind: 'birdhouse', x: 848, y: 295 },
-        { kind: 'lantern', x: 955, y: 545 },
+        { kind: 'lantern', x: 268, y: 530 },
+        { kind: 'signpost', x: 455, y: 482 },
+        { kind: 'birdhouse', x: 825, y: 308 },
+        { kind: 'lantern', x: 978, y: 520 },
       ],
       obstacles: [
-        { kind: 'tree', x: 110, y: 120, r: 36, variant: 1, treeStyle: 'pine' },
-        { kind: 'tree', x: 240, y: 95, r: 34, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 110, y: 120, r: 34, variant: 1, treeStyle: 'pine' },
+        { kind: 'tree', x: 240, y: 95, r: 32, variant: 0, treeStyle: 'blossom' },
         { kind: 'tree', x: 495, y: 95, r: 30, variant: 1, treeStyle: 'golden' },
-        { kind: 'tree', x: 790, y: 105, r: 34, variant: 0, treeStyle: 'pine' },
-        { kind: 'tree', x: 1015, y: 90, r: 34, variant: 1, treeStyle: 'oak' },
-        { kind: 'tree', x: 1260, y: 120, r: 36, variant: 0, treeStyle: 'blossom' },
-        { kind: 'tree', x: 1280, y: 340, r: 35, variant: 1, treeStyle: 'pine' },
-        { kind: 'tree', x: 1270, y: 550, r: 34, variant: 0, treeStyle: 'golden' },
+        { kind: 'tree', x: 790, y: 100, r: 32, variant: 0, treeStyle: 'pine' },
+        { kind: 'tree', x: 1015, y: 90, r: 32, variant: 1, treeStyle: 'oak' },
+        { kind: 'tree', x: 1260, y: 120, r: 34, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1280, y: 340, r: 34, variant: 1, treeStyle: 'pine' },
+        { kind: 'tree', x: 1270, y: 550, r: 32, variant: 0, treeStyle: 'golden' },
         { kind: 'tree', x: 1220, y: 745, r: 34, variant: 1, treeStyle: 'oak' },
-        { kind: 'tree', x: 960, y: 750, r: 32, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 965, y: 752, r: 32, variant: 0, treeStyle: 'blossom' },
         { kind: 'tree', x: 420, y: 750, r: 34, variant: 1, treeStyle: 'pine' },
         { kind: 'tree', x: 95, y: 340, r: 34, variant: 0, treeStyle: 'golden' },
         { kind: 'tree', x: 95, y: 495, r: 32, variant: 1, treeStyle: 'oak' },
-        // Inner forest groves
-        { kind: 'bush', x: 215, y: 295, r: 25, berryColor: '#c48aff' },
-        { kind: 'rock', x: 225, y: 440, r: 24 },
-        { kind: 'tree', x: 500, y: 320, r: 26, variant: 0, treeStyle: 'oak' },
-        { kind: 'mushroom', x: 450, y: 485, r: 18 },
-        { kind: 'tree', x: 785, y: 360, r: 28, variant: 1, treeStyle: 'blossom' },
-        { kind: 'bush', x: 1060, y: 315, r: 25, berryColor: '#ff7096' },
-        { kind: 'rock', x: 790, y: 650, r: 24 },
-        { kind: 'log', x: 1025, y: 545, r: 23 },
+        // Inner forest groves (placed well clear of paths & stream!)
+        { kind: 'bush', x: 215, y: 295, r: 23, berryColor: '#c48aff' },
+        { kind: 'rock', x: 225, y: 440, r: 22 },
+        { kind: 'tree', x: 495, y: 332, r: 24, variant: 0, treeStyle: 'oak' },
+        { kind: 'mushroom', x: 472, y: 475, r: 17 },
+        { kind: 'tree', x: 785, y: 365, r: 26, variant: 1, treeStyle: 'blossom' },
+        { kind: 'bush', x: 1065, y: 315, r: 24, berryColor: '#ff7096' },
+        { kind: 'bush', x: 1185, y: 270, r: 21, berryColor: '#ffd15c' },
+        { kind: 'bush', x: 230, y: 740, r: 21, berryColor: '#69baff' },
+        { kind: 'rock', x: 810, y: 695, r: 22 },
+        { kind: 'rock', x: 1180, y: 480, r: 21 },
+        { kind: 'log', x: 1055, y: 525, r: 21 },
       ],
     },
     {
@@ -659,12 +677,12 @@
         { x: 970, y: 430, w: 92, h: 170, horizontal: false },
       ],
       mud: [
-        { x: 545, y: 560, rx: 46, ry: 28 },
-        { x: 820, y: 315, rx: 44, ry: 26 },
+        { x: 545, y: 560, rx: 44, ry: 26 },
+        { x: 820, y: 315, rx: 42, ry: 25 },
       ],
       animals: [
         { type: 'duckling', x: 235, y: 220 },
-        { type: 'fox', x: 1135, y: 230 },
+        { type: 'deer', x: 1135, y: 230 },
         { type: 'bear', x: 255, y: 650 },
         { type: 'turtle', x: 680, y: 675 },
         { type: 'bluebird', x: 1115, y: 640 },
@@ -679,29 +697,33 @@
         { x: 1200, y: 555 },
       ],
       props: [
-        { kind: 'lantern', x: 604, y: 186 },
-        { kind: 'lantern', x: 756, y: 186 },
-        { kind: 'signpost', x: 445, y: 298 },
-        { kind: 'birdhouse', x: 912, y: 530 },
+        { kind: 'lantern', x: 598, y: 165 },
+        { kind: 'lantern', x: 762, y: 165 },
+        { kind: 'signpost', x: 465, y: 325 },
+        { kind: 'birdhouse', x: 888, y: 516 },
       ],
       obstacles: [
-        { kind: 'tree', x: 100, y: 125, r: 36, variant: 1, treeStyle: 'golden' },
-        { kind: 'tree', x: 340, y: 105, r: 32, variant: 0, treeStyle: 'blossom' },
-        { kind: 'tree', x: 1030, y: 105, r: 32, variant: 1, treeStyle: 'golden' },
-        { kind: 'tree', x: 1260, y: 130, r: 36, variant: 0, treeStyle: 'oak' },
-        { kind: 'tree', x: 110, y: 720, r: 36, variant: 0, treeStyle: 'pine' },
+        { kind: 'tree', x: 100, y: 120, r: 34, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 340, y: 98, r: 32, variant: 0, treeStyle: 'blossom' },
+        { kind: 'tree', x: 1030, y: 98, r: 32, variant: 1, treeStyle: 'golden' },
+        { kind: 'tree', x: 1260, y: 125, r: 34, variant: 0, treeStyle: 'oak' },
+        { kind: 'tree', x: 110, y: 725, r: 34, variant: 0, treeStyle: 'pine' },
         { kind: 'tree', x: 430, y: 745, r: 32, variant: 1, treeStyle: 'golden' },
         { kind: 'tree', x: 925, y: 745, r: 32, variant: 0, treeStyle: 'blossom' },
-        { kind: 'tree', x: 1255, y: 725, r: 36, variant: 1, treeStyle: 'pine' },
-        // Scenic rocks, bushes & logs
-        { kind: 'bush', x: 525, y: 310, r: 23, berryColor: '#ff7b54' },
-        { kind: 'rock', x: 680, y: 325, r: 21 },
-        { kind: 'bush', x: 815, y: 135, r: 22, berryColor: '#ffd15c' },
-        { kind: 'bush', x: 545, y: 135, r: 22, berryColor: '#ff6f8a' },
-        { kind: 'rock', x: 245, y: 535, r: 22 },
-        { kind: 'log', x: 1100, y: 530, r: 23 },
-        { kind: 'bush', x: 825, y: 550, r: 22, berryColor: '#ffd15c' },
-        { kind: 'mushroom', x: 545, y: 695, r: 17 },
+        { kind: 'tree', x: 1255, y: 725, r: 34, variant: 1, treeStyle: 'pine' },
+        // Scenic rocks, bushes & logs well clear of walking paths & river
+        { kind: 'bush', x: 585, y: 525, r: 20, berryColor: '#ff7b54' },
+        { kind: 'rock', x: 815, y: 730, r: 20 },
+        { kind: 'bush', x: 825, y: 120, r: 21, berryColor: '#ffd15c' },
+        { kind: 'bush', x: 535, y: 120, r: 21, berryColor: '#ff6f8a' },
+        { kind: 'bush', x: 135, y: 245, r: 20, berryColor: '#c48aff' },
+        { kind: 'bush', x: 1245, y: 245, r: 20, berryColor: '#ff7b54' },
+        { kind: 'rock', x: 245, y: 535, r: 21 },
+        { kind: 'rock', x: 1120, y: 530, r: 21 },
+        { kind: 'bush', x: 825, y: 535, r: 20, berryColor: '#ffd15c' },
+        { kind: 'bush', x: 680, y: 758, r: 20, berryColor: '#ff6f8a' },
+        { kind: 'mushroom', x: 535, y: 715, r: 16 },
+        { kind: 'log', x: 220, y: 735, r: 20 },
       ],
     },
   ];
